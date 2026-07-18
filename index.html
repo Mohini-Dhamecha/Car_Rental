@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Drive - Premium Car Rental Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header Container -->
+  <div id="header-container"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&q=80&w=1600');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>ENGINEERED<br>FOR THE <span>ELITE</span></h1>
+        
+        <!-- Search widget box -->
+        <form class="search-widget" onsubmit="handleHeroSearch(event)">
+          <div class="search-field">
+            <label for="search-dest">DESTINATION</label>
+            <select id="search-dest" required>
+              <option value="">Select location...</option>
+              <option value="Monaco">Monaco Bay</option>
+              <option value="Nice">Nice Airport</option>
+              <option value="Zurich">Zurich Downtown</option>
+              <option value="Milan">Milan Central</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="search-dates">DATES</label>
+            <input type="text" id="search-dates" placeholder="Select dates..." required onfocus="(this.type='date')" onblur="(this.type='text')">
+          </div>
+          <button type="submit" class="btn-gold" style="border: none; padding: 1rem 2rem;">SEARCH FLEET</button>
+        </form>
+      </div>
+      
+      <!-- Right image of hypercar -->
+      <div class="hero-img-container">
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=800" class="hero-img" alt="Aston Martin Valkyrie Luxury Hypercar">
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Collection Section -->
+  <section class="section-wrapper">
+    <div class="section-header">
+      <div>
+        <span class="section-subtitle">GLOBAL FLEET SELECTION</span>
+        <h2 class="section-title">THE CURATED COLLECTION</h2>
+      </div>
+      <div class="carousel-nav-buttons">
+        <button class="carousel-nav-btn" onclick="slideCarousel('left')">&larr;</button>
+        <button class="carousel-nav-btn active" onclick="slideCarousel('right')">&rarr;</button>
+      </div>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="cards-grid" id="curated-container">
+      
+      <!-- Card 1: Phantom GT-X -->
+      <div class="vehicle-card" onclick="window.location.href='details.html?id=2'">
+        <span class="card-badge badge-orange">NEW FLEET</span>
+        <div class="card-header">
+          <div class="card-brand">LAMBORGHINI</div>
+          <h3 class="card-title">PHANTOM GT-X</h3>
+        </div>
+        <div class="card-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&q=80&w=600" alt="Phantom GT-X">
+        </div>
+        <div class="card-specs">
+          <div class="spec-item">
+            <span class="spec-label">Top Speed</span>
+            <span class="spec-val">320 KM/H</span>
+          </div>
+          <div class="spec-item" style="text-align: right;">
+            <span class="spec-label">Day Rate</span>
+            <span class="spec-val gold">$1,200</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Stellar Roadster -->
+      <div class="vehicle-card" onclick="window.location.href='details.html?id=3'">
+        <span class="card-badge badge-teal">AVAILABLE</span>
+        <div class="card-header">
+          <div class="card-brand">MERCEDES-BENZ</div>
+          <h3 class="card-title">STELLAR ROADSTER</h3>
+        </div>
+        <div class="card-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=600" alt="Stellar Roadster">
+        </div>
+        <div class="card-specs">
+          <div class="spec-item">
+            <span class="spec-label">0-100 KM/H</span>
+            <span class="spec-val">2.8 SEC</span>
+          </div>
+          <div class="spec-item" style="text-align: right;">
+            <span class="spec-label">Day Rate</span>
+            <span class="spec-val gold">$850</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Apex SUV Ultra -->
+      <div class="vehicle-card" onclick="window.location.href='details.html?id=4'">
+        <span class="card-badge badge-dark">POPULAR</span>
+        <div class="card-header">
+          <div class="card-brand">LOTUS</div>
+          <h3 class="card-title">APEX SUV ULTRA</h3>
+        </div>
+        <div class="card-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=600" alt="Apex SUV Ultra">
+        </div>
+        <div class="card-specs">
+          <div class="spec-item">
+            <span class="spec-label">Engine</span>
+            <span class="spec-val">V12 HYBRID</span>
+          </div>
+          <div class="spec-item" style="text-align: right;">
+            <span class="spec-label">Day Rate</span>
+            <span class="spec-val gold">$950</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Performance Metrics (More Than Just A Rental Agency) -->
+  <section class="section-wrapper dark-section">
+    <div class="dark-grid">
+      <div class="dark-text">
+        <span class="section-subtitle">PERFORMANCE METRICS</span>
+        <h2>MORE THAN JUST<br>A RENTAL AGENCY</h2>
+        <p>We blend high-precision logistics with personalized luxury service to ensure every mile is an experience of pure adrenaline and comfort.</p>
+        <button class="btn-gold" onclick="window.location.href='cars.html'">VIEW OUR LEGACY</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <span class="metric-label">ACTIVE FLEET</span>
+          <div class="metric-num">120+</div>
+          <div class="metric-sub">Optimized and Ready</div>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">GLOBAL HUBS</span>
+          <div class="metric-num">12</div>
+          <div class="metric-sub">Strategic Locations</div>
+        </div>
+        <div class="metric-item highlighted">
+          <span class="metric-label">CLIENT SATISFACTION</span>
+          <div class="metric-num">99%</div>
+          <div class="metric-sub">Verified Experience</div>
+        </div>
+        <div class="metric-item highlighted">
+          <span class="metric-label">SERVICE HOURS</span>
+          <div class="metric-num">24/7</div>
+          <div class="metric-sub">Universal Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section (Join the Inner Circle) -->
+  <section class="section-wrapper inner-circle-section">
+    <div class="inner-circle-content">
+      <span class="section-subtitle">THE NEWSLETTER</span>
+      <h2 class="section-title">JOIN THE INNER CIRCLE</h2>
+      <p style="color: var(--color-text-muted); margin-top: 1rem;">Get early access to new fleet arrivals and exclusive member-only route maps across the globe.</p>
+      
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" id="subscriber-email" required placeholder="YOUR EMAIL ADDRESS" aria-label="Email address">
+        <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+      </form>
+      <div id="subscribe-alert" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-accent); display: none;"></div>
+    </div>
+    <!-- Large faint DRIVE watermark background -->
+    <div class="watermark-text">DRIVE</div>
+  </section>
+
+  <!-- Site Footer Container -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    // Hero Search Handler
+    function handleHeroSearch(event) {
+      event.preventDefault();
+      const dest = document.getElementById("search-dest").value;
+      const dates = document.getElementById("search-dates").value;
+      // Store in session storage to load on booking page
+      sessionStorage.setItem("light_drive_search_dest", dest);
+      sessionStorage.setItem("light_drive_search_dates", dates);
+      // Redirect to catalog browse
+      window.location.href = "cars.html";
+    }
+
+    // Carousel Dummy Slide Effect
+    function slideCarousel(direction) {
+      const container = document.getElementById("curated-container");
+      if (direction === 'right') {
+        container.style.scrollBehavior = 'smooth';
+        container.scrollLeft += 400;
+      } else {
+        container.style.scrollBehavior = 'smooth';
+        container.scrollLeft -= 400;
+      }
+    }
+
+    // Newsletter subscribe simulated logic
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const email = document.getElementById("subscriber-email").value;
+      const alertEl = document.getElementById("subscribe-alert");
+      
+      alertEl.innerText = "ACCESS GRANTED. Welcome to the Inner Circle.";
+      alertEl.style.display = "block";
+      document.getElementById("subscriber-email").value = "";
+      setTimeout(() => {
+        alertEl.style.display = "none";
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console - Light Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: var(--color-bg-light);">
+
+  <!-- Admin Header Console (Matches design tags) -->
+  <header class="admin-header">
+    <div class="admin-logo">
+      LIGHT DRIVE <span>CONSOLE</span>
+    </div>
+    
+    <!-- Admin Tabs -->
+    <nav style="height: 100%;">
+      <ul class="admin-nav-tabs">
+        <li class="active" id="tab-dash"><a href="#" onclick="switchAdminTab('dash')">DASHBOARD</a></li>
+        <li id="tab-fleet"><a href="#" onclick="switchAdminTab('fleet')">FLEET CRUD</a></li>
+        <li id="tab-bookings"><a href="#" onclick="switchAdminTab('bookings')">BOOKINGS LOG</a></li>
+        <li id="tab-settings"><a href="#" onclick="switchAdminTab('settings')">SETTINGS</a></li>
+      </ul>
+    </nav>
+
+    <!-- User profiles -->
+    <div class="admin-user-info">
+      <div style="text-align: right; color: var(--color-secondary);">
+        <div style="font-size: 0.9rem; font-weight: bold;" id="admin-user-name">Alexander Vane</div>
+        <div style="font-size: 0.75rem; color: #B0B3B8; font-family: var(--font-mono);">FLEET DIRECTOR</div>
+      </div>
+      <div class="admin-avatar">AV</div>
+      <a href="index.html" class="btn-action-outline" style="border-color: #B0B3B8; color: var(--color-secondary); margin-left: 1rem; border-radius: 4px;">EXIT</a>
+    </div>
+  </header>
+
+  <!-- Admin Central Panel -->
+  <main class="admin-body">
+    
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section class="admin-section active" id="sec-dash">
+      
+      <!-- Stats Row -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-head">
+            <span>TOTAL REVENUE</span>
+            <span class="trend-up">&uarr; 12.4%</span>
+          </div>
+          <div class="admin-stat-num" id="stat-revenue">$342,850</div>
+          <div style="font-size: 0.8rem; color: var(--color-text-muted);">Simulated database aggregate</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-head">
+            <span>ACTIVE BOOKINGS</span>
+            <span class="trend-up">&uarr; 3.1%</span>
+          </div>
+          <div class="admin-stat-num" id="stat-active-count">18</div>
+          <div style="font-size: 0.8rem; color: var(--color-text-muted);">Telemetry links active</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-head">
+            <span>FLEET UTILIZATION</span>
+            <span class="trend-up">&uarr; 5.7%</span>
+          </div>
+          <div class="admin-stat-num">88%</div>
+          <div style="font-size: 0.8rem; color: var(--color-text-muted);">In-transit/Hangar ratio</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-head">
+            <span>DRIVERS DEPLOYED</span>
+            <span style="color: var(--color-text-muted);">Stable</span>
+          </div>
+          <div class="admin-stat-num">9/12</div>
+          <div style="font-size: 0.8rem; color: var(--color-text-muted);">Chauffeur log status</div>
+        </div>
+      </div>
+
+      <!-- Dashboard Split columns -->
+      <div class="admin-panels-grid">
+        
+        <!-- Left Panel: Recent Bookings -->
+        <div class="admin-panel">
+          <div class="panel-title-row">
+            <h2 class="panel-title">RECENT RESERVATIONS LOG</h2>
+            <button class="btn-action-outline" onclick="switchAdminTab('bookings')">VIEW ALL LOGS</button>
+          </div>
+          
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Vehicle</th>
+                  <th>Customer</th>
+                  <th>Dates</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-bookings-body">
+                <!-- Dynamically filled -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Panel: Fleet status updates -->
+        <div class="admin-panel">
+          <div class="panel-title-row">
+            <h2 class="panel-title">FLEET DEPLOYMENT RATIO</h2>
+          </div>
+          
+          <!-- Performance ratio checklist -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;" id="fleet-ratio-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FLEET CRUD ==================== -->
+    <section class="admin-section" id="sec-fleet">
+      <div class="admin-panel">
+        <div class="panel-title-row">
+          <h2 class="panel-title">FLEET HANGAR REGISTRY</h2>
+          <button class="btn-gold" style="padding: 0.8rem 2rem; font-size: 1rem;" onclick="openVehicleModal('add')">ADD NEW VEHICLE</button>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Category</th>
+                <th>Rate / Reserve</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-crud-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BOOKINGS LOG ==================== -->
+    <section class="admin-section" id="sec-bookings">
+      <div class="admin-panel">
+        <div class="panel-title-row">
+          <h2 class="panel-title">CENTRAL TELEMETRY RESERVATIONS</h2>
+          <div>
+            <select id="bookings-status-filter" class="admin-input" style="padding: 0.5rem;" onchange="filterBookingsTable(this.value)">
+              <option value="all">ALL RESERVATIONS</option>
+              <option value="confirmed">CONFIRMED</option>
+              <option value="pending">PENDING</option>
+              <option value="completed">COMPLETED</option>
+              <option value="cancelled">CANCELLED</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Customer Details</th>
+                <th>Logistics Coordinates</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-log-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SETTINGS ==================== -->
+    <section class="admin-section" id="sec-settings">
+      <div class="admin-panels-grid" style="grid-template-columns: 1fr 1fr;">
+        
+        <div class="admin-panel">
+          <div class="panel-title-row">
+            <h2 class="panel-title">ROLE BASED ACCESS</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="admin-input-group">
+              <label>System Administrator Access</label>
+              <input type="text" class="admin-input" value="alexander@drive.com" disabled>
+            </div>
+            <div class="admin-input-group">
+              <label>Fleet Operations Control Profile</label>
+              <input type="text" class="admin-input" value="manager@drive.com" disabled>
+            </div>
+            <div class="admin-input-group">
+              <label>Active User Registration Profile Database</label>
+              <input type="text" class="admin-input" value="SQLite/LocalStorage Integrated Mock Engine" disabled>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-title-row">
+            <h2 class="panel-title">EXTERNAL SYSTEMS CLOUD MATRIX</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="admin-input-group">
+              <label>Cloudinary Secure Asset Key</label>
+              <input type="text" class="admin-input" value="CLOUDINARY_API_KEY=********4289" disabled>
+            </div>
+            <div class="admin-input-group">
+              <label>SMTP Mail Server Telemetry Relay</label>
+              <input type="text" class="admin-input" value="SMTP_HOST=smtp.lightdrive.com:587" disabled>
+            </div>
+            <div class="admin-input-group">
+              <label>JWT Encrypt Signature Hash</label>
+              <input type="password" class="admin-input" value="jwt_super_signature_key_2026_hash" disabled>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CRUD MODAL WINDOW ==================== -->
+  <div class="admin-modal" id="vehicle-modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeVehicleModal()">&times;</span>
+      <h2 id="modal-form-title" style="font-size: 2.2rem; margin-bottom: 2rem;">ADD NEW VEHICLE</h2>
+      
+      <form id="vehicle-form" onsubmit="handleVehicleSubmit(event)">
+        <!-- Hidden input for edit referencing -->
+        <input type="hidden" id="vehicle-edit-id">
+
+        <div class="modal-form-grid">
+          
+          <div class="admin-input-group">
+            <label for="v-brand">Brand</label>
+            <input type="text" id="v-brand" class="admin-input" required placeholder="ASTON MARTIN">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-name">Model Name</label>
+            <input type="text" id="v-name" class="admin-input" required placeholder="VANTAGE">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-category">Category</label>
+            <select id="v-category" class="admin-input" required>
+              <option value="GT">GRAND TOURER (GT)</option>
+              <option value="Hypercar">HYPERCAR</option>
+              <option value="SUV">SUV</option>
+            </select>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-rate">Day Rate / Reserve ($)</label>
+            <input type="number" id="v-rate" class="admin-input" required placeholder="900">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-status">Status Tag</label>
+            <select id="v-status" class="admin-input" required>
+              <option value="AVAILABLE">AVAILABLE (TEAL)</option>
+              <option value="SIGNATURE">SIGNATURE (GOLD)</option>
+              <option value="LIMITED SERIES">LIMITED SERIES (ORANGE)</option>
+              <option value="SELECTION">SELECTION (DARK)</option>
+            </select>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-rating">Rating Score</label>
+            <input type="text" id="v-rating" class="admin-input" required value="5.0" placeholder="5.0">
+          </div>
+
+          <div class="admin-input-group full-width">
+            <label for="v-image">Main Image URL</label>
+            <input type="url" id="v-image" class="admin-input" required placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="admin-input-group full-width">
+            <label for="v-desc">Description</label>
+            <textarea id="v-desc" class="admin-input" required rows="3" placeholder="Luxury specifications text details..."></textarea>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-power">Power (HP)</label>
+            <input type="text" id="v-power" class="admin-input" required placeholder="600 HP">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-acc">0-60 MPH (Sec)</label>
+            <input type="text" id="v-acc" class="admin-input" required placeholder="3.2 S">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-range">Range (Miles)</label>
+            <input type="text" id="v-range" class="admin-input" required placeholder="400 MI">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="v-charge">Charge Time (Min)</label>
+            <input type="text" id="v-charge" class="admin-input" required placeholder="15 MIN or N/A">
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-black">SAVE TELEMETRY PROFILE &nbsp; &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Precision Fleet - Light Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <div id="header-container"></div>
+
+  <!-- Main Fleet Container -->
+  <main class="booking-layout" style="padding-bottom: 8rem;">
+    <div class="fleet-layout">
+      
+      <!-- Left Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <h3 style="font-size: 1.8rem; margin-bottom: 2rem; letter-spacing: 0.05em;">FILTERS</h3>
+        
+        <!-- Filter Block: Daily Rate Range -->
+        <div class="filter-block">
+          <div class="filter-title">DAILY RATE</div>
+          <div class="range-slider-wrapper">
+            <input type="range" id="rate-slider" class="range-input" min="500" max="2000" step="50" value="2000" oninput="updateSliderLabel(this.value)">
+            <div class="slider-values">
+              <span>$500</span>
+              <span id="rate-max-label">Max: $2000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Block: Vehicle Type -->
+        <div class="filter-block">
+          <div class="filter-title">VEHICLE TYPE</div>
+          <div class="capsule-group" id="type-filter-group">
+            <button class="btn-capsule active" onclick="filterType('ALL', this)">ALL</button>
+            <button class="btn-capsule" onclick="filterType('GT', this)">GRAND TOURER</button>
+            <button class="btn-capsule" onclick="filterType('Hypercar', this)">HYPERCAR</button>
+            <button class="btn-capsule" onclick="filterType('SUV', this)">SUV</button>
+          </div>
+        </div>
+
+        <!-- Filter Block: Transmission -->
+        <div class="filter-block">
+          <div class="filter-title">TRANSMISSION</div>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" id="trans-clutch" value="Dual-Clutch" onchange="filterTransmission()">
+              Dual-Clutch
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="trans-manual" value="Manual 6-Speed" onchange="filterTransmission()">
+              Manual 6-Speed
+            </label>
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <button class="btn-reset-filters" style="margin-top: 1rem;" onclick="resetAllFilters()">RESET TELEMETRY</button>
+      </aside>
+
+      <!-- Right Fleet Catalog Area -->
+      <section>
+        <div class="fleet-main-header">
+          <span class="section-subtitle">CONTROL ROOM</span>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <h1 class="section-title" style="font-size: 3.5rem;">THE PRECISION FLEET</h1>
+            <span class="fleet-counter" id="units-counter">DISPLAYING: 8 UNITS</span>
+          </div>
+          <p style="color: var(--color-text-muted); margin-top: 0.8rem; font-size: 1.05rem;">Curated engineering excellence for the modern driver. Every vehicle is telemetry-certified.</p>
+        </div>
+
+        <!-- Product Grid (2 columns as per design) -->
+        <div class="fleet-grid-2col" id="fleet-grid-container">
+          <!-- Dynamic rendering via javascript -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/fleet.js"></script>
+</body>
+</html>

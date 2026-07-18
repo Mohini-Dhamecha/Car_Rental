@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Light Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <div id="header-container"></div>
+
+  <!-- Split Screen Auth Section -->
+  <main class="split-layout" style="padding-top: 80px;">
+    
+    <!-- Left Screen: Marketing motion graphic overlay -->
+    <div class="split-left" style="background-image: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&q=80&w=800');">
+      <div class="meta">PRECISION MOVEMENT</div>
+      <div class="title-group">
+        <h1>REDEFINING<br>THE DRIVE.</h1>
+        <p>Access our exclusive fleet of high-performance vehicles with telemetry-grade precision and luxury service.</p>
+      </div>
+      <div class="footer-note">EST. 2024</div>
+    </div>
+
+    <!-- Right Screen: Elegant Form container -->
+    <div class="split-right">
+      <div class="auth-form-card">
+        
+        <!-- Login / Sign Up Capsuled Tabs -->
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tab-login-btn">LOGIN</div>
+          <div class="auth-tab inactive" id="tab-signup-btn" onclick="toggleAuthMode('signup')">SIGN UP</div>
+        </div>
+
+        <!-- Dynamic Form Header -->
+        <div class="auth-header">
+          <h2 id="auth-title">WELCOME BACK</h2>
+          <p id="auth-subtitle">Please enter your details to continue your journey.</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          
+          <!-- Name Field (Hidden by default, shown for Sign Up) -->
+          <div class="input-group" id="name-group" style="display: none;">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="input-line" placeholder="Alexander Vane">
+          </div>
+
+          <!-- Email Address Input -->
+          <div class="input-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" class="input-line" required placeholder="alexander@drive.com">
+          </div>
+
+          <!-- Password Input -->
+          <div class="input-group">
+            <label for="auth-password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="auth-password" class="input-line" required placeholder="••••••••">
+              <span class="password-toggle" onclick="togglePasswordVisibility()">👁</span>
+            </div>
+          </div>
+
+          <!-- Remember Me & Forgot Password Row -->
+          <div class="form-actions" id="form-helper-row">
+            <label class="remember-me">
+              <input type="checkbox" id="auth-remember">
+              Remember me
+            </label>
+            <a href="forgot-password.html" class="forgot-password-link">Forgot Password?</a>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <button type="submit" class="btn-black" id="btn-submit-text">INITIATE SESSION &nbsp; &rarr;</button>
+
+          <!-- Alternative Auth Methods -->
+          <div class="divider">OR CONTINUE WITH</div>
+          <div class="social-auth">
+            <button type="button" class="btn-social">🌐 GOOGLE</button>
+            <button type="button" class="btn-social">🍎 APPLE</button>
+          </div>
+        </form>
+
+        <!-- Notification Bar (For simulated alerts) -->
+        <div id="auth-alert" style="margin-top: 1.5rem; text-align: center; color: var(--color-accent); font-family: var(--font-mono); font-size: 0.85rem; display: none;"></div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Script Modules -->
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

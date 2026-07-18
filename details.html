@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Details - Light Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <div id="header-container"></div>
+
+  <!-- Main Details Page -->
+  <main class="booking-layout details-layout" style="padding-bottom: 8rem;">
+    
+    <div id="details-loader" style="text-align: center; padding: 10rem 0; font-family: var(--font-mono); color: var(--color-text-muted);">
+      📡 SYNCING TELEMETRY CONSOLE...
+    </div>
+
+    <!-- Dynamic Details Content Wrapper (Hidden until loaded) -->
+    <div id="details-wrapper" style="display: none;">
+      
+      <!-- Top Row Split: Gallery & Booking options -->
+      <section class="details-main">
+        
+        <!-- Left Side: Image Gallery & Scan ID -->
+        <div class="gallery-container">
+          <div class="meta" id="telemetry-frame-id" style="font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: 0.5rem;">
+            | FRAME_ID: 8829-X ---------- SCAN_MODE: ACTIVE
+          </div>
+          
+          <div class="main-img-box">
+            <img src="" id="main-vehicle-img" alt="Main vehicle">
+          </div>
+          
+          <div class="gallery-thumbnails" id="vehicle-thumbnails-container">
+            <!-- Dynamic thumbnails will load here -->
+          </div>
+        </div>
+
+        <!-- Right Side: Spec overview & Booking Call to Action -->
+        <div class="details-content">
+          <div>
+            <span class="badge-dark" id="vehicle-status-badge">LIMITED SERIES</span>
+            <h1 id="vehicle-name-title">NEON GT-X</h1>
+            <p id="vehicle-description" style="color: var(--color-text-muted); margin-top: 1.5rem; font-size: 1.05rem;">
+              Experience the pinnacle of electric performance. The GT-X merges telemetry-driven precision with an ultra-luxury interior designed for the discerning driver.
+            </p>
+          </div>
+
+          <div class="price-box">
+            <span class="price-label">RESERVE FROM</span>
+            <div class="price-value" id="vehicle-price-value">$142,500</div>
+          </div>
+
+          <!-- 2x2 Stats Grid -->
+          <div class="details-stats-grid">
+            <div class="detail-stat-item">
+              <span class="detail-stat-icon">⚡</span>
+              <div class="detail-stat-content">
+                <span class="detail-stat-label">POWER</span>
+                <span class="detail-stat-value" id="stat-power">820 HP</span>
+              </div>
+            </div>
+            <div class="detail-stat-item">
+              <span class="detail-stat-icon">💨</span>
+              <div class="detail-stat-content">
+                <span class="detail-stat-label" id="stat-acceleration-label">0-60 MPH</span>
+                <span class="detail-stat-value" id="stat-acceleration">2.1S</span>
+              </div>
+            </div>
+            <div class="detail-stat-item">
+              <span class="detail-stat-icon">📍</span>
+              <div class="detail-stat-content">
+                <span class="detail-stat-label">RANGE</span>
+                <span class="detail-stat-value" id="stat-range">480 MI</span>
+              </div>
+            </div>
+            <div class="detail-stat-item">
+              <span class="detail-stat-icon">🔋</span>
+              <div class="detail-stat-content">
+                <span class="detail-stat-label">CHARGE</span>
+                <span class="detail-stat-value" id="stat-charge">15 MIN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Features list tags -->
+          <div class="core-features-section">
+            <h4>CORE FEATURES</h4>
+            <div class="features-tags" id="features-tags-container">
+              <!-- Feature tags load here -->
+            </div>
+          </div>
+
+          <!-- CTA button -->
+          <div>
+            <button class="btn-black" id="btn-book-now" onclick="triggerBookingPage()">BOOK NOW &nbsp; &rarr;</button>
+            <div class="action-deposit-text" id="deposit-disclaimer">NON-REFUNDABLE DEPOSIT REQUIRED</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Bottom Row: Technical Specifications Table (Matches Screenshot 1) -->
+      <section class="specs-section">
+        <div class="specs-section-info">
+          <h2>TECHNICAL SPECIFICATION</h2>
+          <p id="specs-intro-paragraph" style="margin-top: 1.5rem;">
+            The Neon GT-X utilizes a structural battery pack and lightweight alloy chassis to achieve a 50:50 weight distribution, ensuring unparalleled track capability without compromising luxury.
+          </p>
+        </div>
+
+        <div class="specs-grid">
+          
+          <div class="specs-item">
+            <span class="specs-label">MOTOR TOPOLOGY</span>
+            <div class="specs-val-group">
+              <span class="specs-main-val" id="spec-motor-val">Liquid-Cooled Synchronous</span>
+              <span class="specs-badge-val" id="spec-motor-badge">0.23 CD</span>
+            </div>
+          </div>
+          
+          <div class="specs-item">
+            <span class="specs-label">DIMENSIONS</span>
+            <div class="specs-val-group">
+              <span class="specs-main-val" id="spec-dimensions-val">4970 x 1964 x 1378 mm</span>
+              <span class="specs-badge-val" id="spec-dimensions-badge">2,100 KG</span>
+            </div>
+          </div>
+          
+          <div class="specs-item">
+            <span class="specs-label">SAFETY SYSTEMS</span>
+            <div class="specs-val-group">
+              <span class="specs-main-val" id="spec-safety-val">8-Airbag Array</span>
+              <span class="specs-badge-val" id="spec-safety-badge">NCAP 5+</span>
+            </div>
+          </div>
+          
+          <div class="specs-item">
+            <span class="specs-label">INFOTAINMENT</span>
+            <div class="specs-val-group">
+              <span class="specs-main-val" id="spec-infotainment-val">32" OLED Quantum Display</span>
+              <span class="specs-badge-val" id="spec-infotainment-badge">8K RES</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    let currentCarId = 1;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Parse URL parameters
+      const params = new URLSearchParams(window.location.search);
+      let id = parseInt(params.get("id")) || 1; // Fallback to 1 (Neon GT-X)
+      currentCarId = id;
+
+      // Fetch car from database
+      const fleet = getDbFleet();
+      const car = fleet.find(c => c.id === id);
+
+      if (!car) {
+        document.getElementById("details-loader").innerText = "📡 TELEMETRY TIMEOUT: Vehicle profile not found.";
+        return;
+      }
+
+      // Populate elements
+      document.getElementById("main-vehicle-img").src = car.image;
+      document.getElementById("vehicle-name-title").innerText = car.name;
+      document.getElementById("vehicle-description").innerText = car.description;
+      
+      const priceVal = car.dayRate >= 100000 
+        ? `$${car.dayRate.toLocaleString()}` 
+        : `$${car.dayRate.toLocaleString()}/Day`;
+      document.getElementById("vehicle-price-value").innerText = priceVal;
+
+      // Status badge and styling
+      const statusBadge = document.getElementById("vehicle-status-badge");
+      statusBadge.innerText = car.status;
+      if (car.status === "LIMITED SERIES" || car.status === "NEW FLEET") {
+        statusBadge.className = "badge-orange";
+      } else if (car.status === "AVAILABLE") {
+        statusBadge.className = "badge-teal";
+      } else {
+        statusBadge.className = "badge-dark";
+      }
+
+      // Stats
+      document.getElementById("stat-power").innerText = car.power;
+      document.getElementById("stat-acceleration").innerText = car.acceleration;
+      document.getElementById("stat-range").innerText = car.range;
+      document.getElementById("stat-charge").innerText = car.chargeTime;
+
+      // Speed labels
+      const accLabel = document.getElementById("stat-acceleration-label");
+      if (car.name.includes("PHANTOM") || car.name.includes("STELLAR")) {
+        accLabel.innerText = "0-100 KM/H";
+      } else if (car.brand === "ASTON MARTIN") {
+        accLabel.innerText = "0-60 MPH";
+      }
+
+      // Change book button and deposit disclaimer text if not Neon GT-X
+      const depDisclaimer = document.getElementById("deposit-disclaimer");
+      if (car.dayRate < 100000) {
+        depDisclaimer.innerText = "NON-REFUNDABLE BOOKING CHARGE AND VALID DRIVER IDENTIFICATION REQUIRED";
+      }
+
+      // Feature tags
+      const tagsContainer = document.getElementById("features-tags-container");
+      tagsContainer.innerHTML = "";
+      car.features.forEach(feat => {
+        tagsContainer.innerHTML += `<span class="feature-tag">${feat}</span>`;
+      });
+
+      // Specifications
+      document.getElementById("spec-motor-val").innerText = car.specs.motorTopology.val;
+      document.getElementById("spec-motor-badge").innerText = car.specs.motorTopology.badge;
+      document.getElementById("spec-dimensions-val").innerText = car.specs.dimensions.val;
+      document.getElementById("spec-dimensions-badge").innerText = car.specs.dimensions.badge;
+      document.getElementById("spec-safety-val").innerText = car.specs.safetySystems.val;
+      document.getElementById("spec-safety-badge").innerText = car.specs.safetySystems.badge;
+      document.getElementById("spec-infotainment-val").innerText = car.specs.infotainment.val;
+      document.getElementById("spec-infotainment-badge").innerText = car.specs.infotainment.badge;
+
+      // Intro specs paragraph
+      const specsIntro = document.getElementById("specs-intro-paragraph");
+      if (car.name === "NEON GT-X") {
+        specsIntro.innerText = "The Neon GT-X utilizes a structural battery pack and lightweight alloy chassis to achieve a 50:50 weight distribution, ensuring unparalleled track capability without compromising luxury.";
+      } else {
+        specsIntro.innerText = `The ${car.name} is engineered using lightweight carbon composites and a state-of-the-art active suspension setup to manage power delivery smoothly, providing a pure, race-car telemetry feel.`;
+      }
+
+      // Telemetry Frame ID
+      document.getElementById("telemetry-frame-id").innerText = `| FRAME_ID: ${8820 + car.id}-X ---------- SCAN_MODE: ACTIVE`;
+
+      // Thumbnails setup
+      const thumbContainer = document.getElementById("vehicle-thumbnails-container");
+      thumbContainer.innerHTML = "";
+      car.gallery.forEach((imgUrl, index) => {
+        thumbContainer.innerHTML += `
+          <div class="thumbnail-item ${index === 0 ? 'active' : ''}" onclick="changeMainImage('${imgUrl}', this)">
+            <img src="${imgUrl}" alt="${car.name} thumb ${index + 1}">
+          </div>
+        `;
+      });
+
+      // Hide loader and show page
+      document.getElementById("details-loader").style.display = "none";
+      document.getElementById("details-wrapper").style.display = "block";
+    });
+
+    // Handle thumbnail selection
+    function changeMainImage(url, element) {
+      document.getElementById("main-vehicle-img").src = url;
+      
+      const thumbs = document.querySelectorAll(".thumbnail-item");
+      thumbs.forEach(t => t.classList.remove("active"));
+      element.classList.add("active");
+    }
+
+    // Trigger redirection to Booking Flow page
+    function triggerBookingPage() {
+      window.location.href = `booking.html?id=${currentCarId}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Factor Authentication - Light Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <div id="header-container"></div>
+
+  <!-- Split Screen Auth Section -->
+  <main class="split-layout" style="padding-top: 80px;">
+    
+    <!-- Left Screen: Marketing motion graphic overlay -->
+    <div class="split-left" style="background-image: url('https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&q=80&w=800');">
+      <div class="meta">SECURE ACCESS</div>
+      <div class="title-group">
+        <h1>VERIFICATION<br>REQUIRED.</h1>
+        <p>Your session is protected with multi-layered telemetry authentication. Verify your device to proceed.</p>
+      </div>
+      <div class="footer-note">EST. 2024</div>
+    </div>
+
+    <!-- Right Screen: Elegant Form container -->
+    <div class="split-right">
+      <div class="auth-form-card">
+        
+        <!-- Header -->
+        <div class="auth-header">
+          <h2>VERIFY IDENTITY</h2>
+          <p>Please enter the 6-digit telemetry verification code sent to your registered device.</p>
+        </div>
+
+        <!-- 2FA Form -->
+        <form id="otp-form" onsubmit="handleOtpSubmit(event)">
+          
+          <!-- 6-digit OTP code inputs -->
+          <div class="otp-container">
+            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-1" required autocomplete="off">
+            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-2" required autocomplete="off">
+            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-3" required autocomplete="off">
+            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-4" required autocomplete="off">
+            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-5" required autocomplete="off">
+            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="otp-input" id="otp-6" required autocomplete="off">
+          </div>
+
+          <!-- Primary Submit Button -->
+          <button type="submit" class="btn-black">VERIFY TELEMETRY &nbsp; &rarr;</button>
+
+          <!-- Resend Code Timer -->
+          <div class="resend-timer-wrapper">
+            Didn't receive code? <span id="resend-timer-text">Resend code in <strong id="timer-sec">59</strong>s</span>
+            <a href="#" id="btn-resend" class="btn-resend-otp disabled" style="display: none;" onclick="resendOtpCode(event)">Resend Telemetry Code</a>
+          </div>
+
+          <!-- Back to Login -->
+          <div style="margin-top: 2rem; text-align: center;">
+            <a href="login.html" style="font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--color-text-muted); text-transform: uppercase;">&larr; Back to Login</a>
+          </div>
+
+        </form>
+
+        <!-- Simulated Telemetry Code Notification Banner -->
+        <div id="simulated-notification" style="margin-top: 2.5rem; padding: 1rem; border: 1px solid var(--color-accent); background-color: #FAF6EE; text-align: center;">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--color-accent); font-weight: bold; margin-bottom: 0.5rem; text-transform: uppercase;">🔒 TELEMETRY BEACON [SIMULATION]</div>
+          <div style="font-size: 0.9rem; color: var(--color-text-dark);">Your 2FA verification code is: <strong style="font-family: var(--font-mono); font-size: 1.2rem; letter-spacing: 0.1em; color: var(--color-accent);">123456</strong></div>
+        </div>
+
+        <!-- Alert indicator -->
+        <div id="otp-alert" style="margin-top: 1.5rem; text-align: center; color: var(--color-accent); font-family: var(--font-mono); font-size: 0.85rem; display: none;"></div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Script Modules -->
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

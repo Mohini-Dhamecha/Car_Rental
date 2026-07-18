@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve Vehicle - Light Drive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <div id="header-container"></div>
+
+  <!-- Booking Layout -->
+  <main class="booking-layout" style="padding-bottom: 8rem;">
+    
+    <div class="fleet-main-header">
+      <span class="section-subtitle">TELEMETRY SECURE ENGINE</span>
+      <h1 class="section-title">RESERVE VEHICLE</h1>
+      <p style="color: var(--color-text-muted); margin-top: 0.8rem; font-size: 1.05rem;">Initialize rental coordinates, driver credentials, and telemetry specifications.</p>
+    </div>
+
+    <!-- Wizard Split Layout -->
+    <div class="booking-wizard">
+      
+      <!-- Left Side Steps -->
+      <div class="wizard-steps">
+        
+        <!-- Step 1: Logistics -->
+        <div class="wizard-step-card">
+          <div class="step-header">
+            <span class="step-num active">01</span>
+            <h2 class="step-title">PICKUP & DROP COORDINATES</h2>
+          </div>
+          
+          <div class="booking-grid-2">
+            <div class="input-group">
+              <label for="pickup-loc">Pickup Location</label>
+              <select id="pickup-loc" class="input-line" required onchange="calculateRentalPrice()">
+                <option value="Monaco Bay">Monaco Bay</option>
+                <option value="Nice Airport">Nice Airport</option>
+                <option value="Zurich Downtown">Zurich Downtown</option>
+                <option value="Milan Central">Milan Central</option>
+              </select>
+            </div>
+            
+            <div class="input-group">
+              <label for="drop-loc">Drop Location</label>
+              <select id="drop-loc" class="input-line" required>
+                <option value="Monaco Bay">Monaco Bay</option>
+                <option value="Nice Airport">Nice Airport</option>
+                <option value="Zurich Downtown">Zurich Downtown</option>
+                <option value="Milan Central">Milan Central</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="pickup-date">Pickup Date</label>
+              <input type="date" id="pickup-date" class="input-line" required onchange="calculateRentalPrice()">
+            </div>
+
+            <div class="input-group">
+              <label for="return-date">Return Date</label>
+              <input type="date" id="return-date" class="input-line" required onchange="calculateRentalPrice()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Extras -->
+        <div class="wizard-step-card">
+          <div class="step-header">
+            <span class="step-num active">02</span>
+            <h2 class="step-title">TELEMETRY & DRIVER EXTRAS</h2>
+          </div>
+
+          <div class="extras-list">
+            
+            <!-- Extra: Driver -->
+            <div class="extra-option-card" id="card-driver" onclick="toggleExtra('driver')">
+              <input type="checkbox" id="chk-driver" class="extra-checkbox" onclick="event.stopPropagation(); toggleExtra('driver')">
+              <div class="extra-info">
+                <h4>Professional Chauffeur Option</h4>
+                <p>Include a certified elite driver fluent in local languages.</p>
+              </div>
+              <span class="extra-price">+$150 / Day</span>
+            </div>
+
+            <!-- Extra: Insurance -->
+            <div class="extra-option-card" id="card-insurance" onclick="toggleExtra('insurance')">
+              <input type="checkbox" id="chk-insurance" class="extra-checkbox" onclick="event.stopPropagation(); toggleExtra('insurance')">
+              <div class="extra-info">
+                <h4>Premium Collision Waiver</h4>
+                <p>Zero-liability coverage for vehicle telemetry systems and chassis damage.</p>
+              </div>
+              <span class="extra-price">+$50 / Day</span>
+            </div>
+
+            <!-- Extra: HUD Telemetry -->
+            <div class="extra-option-card" id="card-telemetry" onclick="toggleExtra('telemetry')">
+              <input type="checkbox" id="chk-telemetry" class="extra-checkbox" onclick="event.stopPropagation(); toggleExtra('telemetry')">
+              <div class="extra-info">
+                <h4>Full Telemetry HUD Upgrade</h4>
+                <p>Real-time lap tracking, drag coefficients, and tire pressure metrics feed.</p>
+              </div>
+              <span class="extra-price">+$30 / Day</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Step 3: Checkout -->
+        <div class="wizard-step-card">
+          <div class="step-header">
+            <span class="step-num active">03</span>
+            <h2 class="step-title">INITIATE TRANSACTION SECURELY</h2>
+          </div>
+
+          <form id="payment-form" onsubmit="handleReservationSubmit(event)">
+            <div class="input-group">
+              <label for="card-name">Cardholder Name</label>
+              <input type="text" id="card-name" class="input-line" required placeholder="Alexander Vane">
+            </div>
+            
+            <div class="input-group">
+              <label for="card-num">Credit Card Number</label>
+              <input type="text" id="card-num" class="input-line" required placeholder="4000 1234 5678 9010" pattern="[0-9\\s]{12,19}" maxlength="19">
+            </div>
+
+            <div class="booking-grid-2">
+              <div class="input-group">
+                <label for="card-expiry">Expiry Date</label>
+                <input type="text" id="card-expiry" class="input-line" required placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="input-group">
+                <label for="card-cvv">CVV</label>
+                <input type="password" id="card-cvv" class="input-line" required placeholder="•••" maxlength="3">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-black" style="margin-top: 1rem;">CONFIRM RESERVATION &nbsp; &rarr;</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Right Side Summary Card -->
+      <aside class="summary-card">
+        <h3 class="summary-title">SUMMARY</h3>
+        
+        <div class="summary-car-details" id="summary-car-box">
+          <img src="" id="summary-car-img" class="summary-car-img" alt="Car thumbnail">
+          <div class="summary-car-info">
+            <span class="card-brand" id="summary-car-brand" style="font-size: 0.75rem;">TESLA</span>
+            <h4 id="summary-car-name">NEON GT-X</h4>
+          </div>
+        </div>
+
+        <div id="summary-details">
+          
+          <div class="summary-line-item">
+            <span class="lbl">Rental Period</span>
+            <span class="val" id="summary-days">1 Day</span>
+          </div>
+
+          <div class="summary-line-item">
+            <span class="lbl">Base Day Rate</span>
+            <span class="val" id="summary-base-rate">$900</span>
+          </div>
+
+          <div class="summary-line-item" id="row-driver" style="display: none;">
+            <span class="lbl">Chauffeur Service</span>
+            <span class="val" id="val-driver">+$150</span>
+          </div>
+
+          <div class="summary-line-item" id="row-insurance" style="display: none;">
+            <span class="lbl">Premium Waiver</span>
+            <span class="val" id="val-insurance">+$50</span>
+          </div>
+
+          <div class="summary-line-item" id="row-telemetry" style="display: none;">
+            <span class="lbl">HUD Telemetry</span>
+            <span class="val" id="val-telemetry">+$30</span>
+          </div>
+
+          <div class="summary-line-item" id="row-discount" style="display: none; color: #2E7D32; font-weight: bold;">
+            <span class="lbl">Promo Discount (10%)</span>
+            <span class="val" id="val-discount">-$90</span>
+          </div>
+
+          <div class="promo-block">
+            <input type="text" id="promo-code-input" class="promo-input" placeholder="PROMO CODE (e.g. LIGHTVIP)">
+            <button type="button" class="btn-promo-apply" onclick="applyPromoCode()">APPLY</button>
+          </div>
+
+          <div class="summary-line-item total">
+            <span class="lbl">Total Price</span>
+            <span class="val" id="summary-total-price">$900</span>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Reservation Success Confirmation Modal -->
+  <div class="admin-modal" id="booking-success-modal">
+    <div class="modal-content" style="text-align: center; max-width: 500px;">
+      <div style="font-size: 4rem; margin-bottom: 1.5rem;">🔒</div>
+      <h2 style="font-size: 2.2rem; margin-bottom: 1rem; letter-spacing: 0.05em;">TRANSACTION VERIFIED</h2>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+        Your telemetry reservation has been registered. Booking ID: <strong id="success-booking-id" style="color: var(--color-accent); font-family: var(--font-mono);">#LD-1003</strong>.
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent);">
+        LAUNCHING CONSOLE FLIGHT MATRIX IN 3 SECONDS...
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    let activeCar = null;
+    let daysCount = 1;
+    let hasDriver = false;
+    let hasInsurance = false;
+    let hasTelemetry = false;
+    let promoDiscount = 0; // percentage
+    let baseRate = 900;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Get Car ID from URL
+      const params = new URLSearchParams(window.location.search);
+      let id = parseInt(params.get("id")) || 1; // Default to Neon GT-X
+
+      const fleet = getDbFleet();
+      activeCar = fleet.find(c => c.id === id);
+
+      if (!activeCar) {
+        alert("Vehicle telemetry profile invalid. Redirecting to hangar.");
+        window.location.href = "cars.html";
+        return;
+      }
+
+      // 2. Set default dates (Today and Tomorrow)
+      const today = new Date();
+      const tomorrow = new Date();
+      tomorrow.setDate(today.getDate() + 1);
+
+      document.getElementById("pickup-date").value = today.toISOString().split('T')[0];
+      document.getElementById("return-date").value = tomorrow.toISOString().split('T')[0];
+
+      // 3. Load pre-filled dates/destinations from hero widget if present
+      const homeDest = sessionStorage.getItem("light_drive_search_dest");
+      const homeDate = sessionStorage.getItem("light_drive_search_dates");
+      if (homeDest) {
+        document.getElementById("pickup-loc").value = homeDest + " Bay" || homeDest || "Monaco Bay";
+        sessionStorage.removeItem("light_drive_search_dest");
+      }
+      if (homeDate) {
+        document.getElementById("pickup-date").value = homeDate;
+        
+        // set return date to +2 days
+        const nextDate = new Date(homeDate);
+        nextDate.setDate(nextDate.getDate() + 2);
+        document.getElementById("return-date").value = nextDate.toISOString().split('T')[0];
+        
+        sessionStorage.removeItem("light_drive_search_dates");
+      }
+
+      // 4. Fill Car summary card details
+      document.getElementById("summary-car-img").src = activeCar.image;
+      document.getElementById("summary-car-brand").innerText = activeCar.brand;
+      document.getElementById("summary-car-name").innerText = activeCar.name;
+
+      // Adjust rate representation (for high-value Neon GT-X, it counts as flat reserve fee or daily)
+      baseRate = activeCar.dayRate;
+      document.getElementById("summary-base-rate").innerText = `$${baseRate.toLocaleString()}`;
+
+      // 5. Card Inputs styling handlers
+      const cardNumInput = document.getElementById("card-num");
+      cardNumInput.addEventListener("input", (e) => {
+        // format spaces
+        let val = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let formatted = "";
+        for (let i = 0; i < val.length; i++) {
+          if (i > 0 && i % 4 === 0) formatted += " ";
+          formatted += val[i];
+        }
+        e.target.value = formatted;
+      });
+
+      const expiryInput = document.getElementById("card-expiry");
+      expiryInput.addEventListener("input", (e) => {
+        let val = e.target.value.replace(/\//g, '').replace(/[^0-9]/gi, '');
+        if (val.length >= 2) {
+          e.target.value = val.slice(0, 2) + "/" + val.slice(2, 4);
+        } else {
+          e.target.value = val;
+        }
+      });
+
+      // Calculate base values
+      calculateRentalPrice();
+    });
+
+    // Recalculates rental period and displays correct numbers
+    function calculateRentalPrice() {
+      if (!activeCar) return;
+
+      const pDateVal = document.getElementById("pickup-date").value;
+      const rDateVal = document.getElementById("return-date").value;
+
+      if (!pDateVal || !rDateVal) return;
+
+      const pDate = new Date(pDateVal);
+      const rDate = new Date(rDateVal);
+
+      // Diff in days
+      const diffTime = Math.abs(rDate - pDate);
+      let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      if (diffDays <= 0) diffDays = 1; // Minimum 1 day
+      daysCount = diffDays;
+
+      document.getElementById("summary-days").innerText = `${daysCount} ${daysCount === 1 ? 'Day' : 'Days'}`;
+
+      let baseTotal = baseRate * daysCount;
+      let extrasTotal = 0;
+
+      // Extra calculations
+      if (hasDriver) {
+        extrasTotal += 150 * daysCount;
+        document.getElementById("row-driver").style.display = "flex";
+        document.getElementById("val-driver").innerText = `+$${(150 * daysCount).toLocaleString()}`;
+      } else {
+        document.getElementById("row-driver").style.display = "none";
+      }
+
+      if (hasInsurance) {
+        extrasTotal += 50 * daysCount;
+        document.getElementById("row-insurance").style.display = "flex";
+        document.getElementById("val-insurance").innerText = `+$${(50 * daysCount).toLocaleString()}`;
+      } else {
+        document.getElementById("row-insurance").style.display = "none";
+      }
+
+      if (hasTelemetry) {
+        extrasTotal += 30 * daysCount;
+        document.getElementById("row-telemetry").style.display = "flex";
+        document.getElementById("val-telemetry").innerText = `+$${(30 * daysCount).toLocaleString()}`;
+      } else {
+        document.getElementById("row-telemetry").style.display = "none";
+      }
+
+      // Calculations total
+      let subTotal = baseTotal + extrasTotal;
+      let discountVal = 0;
+
+      if (promoDiscount > 0) {
+        discountVal = subTotal * (promoDiscount / 100);
+        document.getElementById("row-discount").style.display = "flex";
+        document.getElementById("row-discount").querySelector(".lbl").innerText = `Promo Discount (${promoDiscount}%)`;
+        document.getElementById("val-discount").innerText = `-$${discountVal.toLocaleString()}`;
+      } else {
+        document.getElementById("row-discount").style.display = "none";
+      }
+
+      let grandTotal = subTotal - discountVal;
+
+      document.getElementById("summary-total-price").innerText = `$${grandTotal.toLocaleString()}`;
+    }
+
+    // Toggle extra selections
+    function toggleExtra(type) {
+      if (type === 'driver') {
+        hasDriver = !hasDriver;
+        document.getElementById("chk-driver").checked = hasDriver;
+        document.getElementById("card-driver").classList.toggle("selected", hasDriver);
+      } else if (type === 'insurance') {
+        hasInsurance = !hasInsurance;
+        document.getElementById("chk-insurance").checked = hasInsurance;
+        document.getElementById("card-insurance").classList.toggle("selected", hasInsurance);
+      } else if (type === 'telemetry') {
+        hasTelemetry = !hasTelemetry;
+        document.getElementById("chk-telemetry").checked = hasTelemetry;
+        document.getElementById("card-telemetry").classList.toggle("selected", hasTelemetry);
+      }
+      calculateRentalPrice();
+    }
+
+    // Apply Promo Code
+    function applyPromoCode() {
+      const input = document.getElementById("promo-code-input").value.trim().toUpperCase();
+      if (input === 'LIGHTVIP') {
+        promoDiscount = 10;
+        alert("SUCCESS: Telemetry Promo Code accepted. 10% discount applied.");
+      } else if (input === 'DRIVE20') {
+        promoDiscount = 20;
+        alert("SUCCESS: Telemetry Promo Code accepted. 20% discount applied.");
+      } else {
+        alert("ERROR: Telemetry Code invalid or expired.");
+        promoDiscount = 0;
+      }
+      calculateRentalPrice();
+    }
+
+    // Submit Reservation checkout
+    function handleReservationSubmit(event) {
+      event.preventDefault();
+
+      // Ensure user is logged in
+      const session = JSON.parse(localStorage.getItem("light_drive_session") || "null");
+      
+      let customerName = "Alexander Vane";
+      let customerEmail = "alexander@drive.com";
+
+      if (session) {
+        customerName = session.name;
+        customerEmail = session.email;
+      } else {
+        // Prompt for details or auto fallback to Alexander
+        alert("NOTE: Processing as Guest session since no telemetry driver profile was active. Register to track status.");
+      }
+
+      // Generate random booking ID
+      const newBookingId = 1000 + Math.floor(Math.random() * 9000);
+      const pickupLoc = document.getElementById("pickup-loc").value;
+      const dropLoc = document.getElementById("drop-loc").value;
+      const pickupDate = document.getElementById("pickup-date").value;
+      const returnDate = document.getElementById("return-date").value;
+
+      // Extract raw total value
+      const totalStr = document.getElementById("summary-total-price").innerText.replace(/[^0-9]/g, '');
+      const grandTotal = parseInt(totalStr);
+
+      const newBooking = {
+        id: newBookingId,
+        carId: activeCar.id,
+        carName: activeCar.name,
+        pickupLoc: pickupLoc,
+        dropLoc: dropLoc,
+        pickupDate: pickupDate,
+        returnDate: returnDate,
+        hasDriver: hasDriver,
+        insurance: hasInsurance ? "premium" : "none",
+        total: grandTotal,
+        status: "confirmed", // auto confirm for simulation
+        customerName: customerName,
+        customerEmail: customerEmail,
+        createdAt: new Date().toISOString().split('T')[0]
+      };
+
+      // Add to bookings list database
+      const bookings = getDbBookings();
+      bookings.push(newBooking);
+      saveDbBookings(bookings);
+
+      // Display Confirmation Modal
+      document.getElementById("success-booking-id").innerText = `#LD-${newBookingId}`;
+      const successModal = document.getElementById("booking-success-modal");
+      successModal.classList.add("active");
+
+      // Redirect after 3 seconds
+      setTimeout(() => {
+        if (session && session.role === "admin") {
+          window.location.href = "admin.html";
+        } else {
+          // If customer, redirect to index.html to show logged in navbar status
+          window.location.href = "index.html";
+        }
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
